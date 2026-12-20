@@ -15,9 +15,15 @@ abstract final class AppRoutes {
   /// Halaman daftar & detail toko/pelanggan.
   static const String customer = '/customer';
 
+  /// Halaman formulir tambah customer baru.
+  static const String customerForm = '/customer/form';
+
   /// Halaman check-in, check-out, dan riwayat kunjungan.
   static const String visit = '/visit';
 
   /// Halaman laporan aktivitas & penjualan.
   static const String report = '/report';
+
+  /// Halaman peta rute kunjungan layar penuh.
+  static const String reportMap = '/report/map';
 }

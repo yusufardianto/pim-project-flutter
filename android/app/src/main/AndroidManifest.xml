@@ -13,10 +13,10 @@
         android:label="Sales Tracker"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
-        <!-- Kunci API Google Maps (ganti placeholder sebelum build produksi) -->
+        <!-- Kunci API Google Maps -->
         <meta-data
             android:name="com.google.android.geo.API_KEY"
-            android:value="YOUR_GOOGLE_MAPS_API_KEY" />
+            android:value="AIzaSyCoNBc9E3P6Fn4r4Ow-5DN0gd_NLU2ko5g" />
 
         <activity
             android:name=".MainActivity"
