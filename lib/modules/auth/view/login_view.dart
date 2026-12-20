@@ -2,12 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../core/config/app_config.dart';
-import '../../../core/services/mock_api_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/validators.dart';
 import '../../../global_widgets/app_button.dart';
-import '../../../global_widgets/app_card.dart';
 import '../../../global_widgets/app_text_field.dart';
 import '../controller/auth_controller.dart';
 
@@ -39,7 +37,21 @@ class LoginView extends GetView<AuthController> {
                   children: [
                     _buildHeader(),
                     const SizedBox(height: 32),
-                    // const SizedBox(height: 20),
+
+                    // Input Email
+                    AppTextField(
+                      label: 'Alamat Email',
+                      controller: controller.emailController,
+                      hintText: 'Contoh: sales@demo.com',
+                      prefixIcon: Icons.email_outlined,
+                      keyboardType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.next,
+                      isRequired: true,
+                      validator: (value) =>
+                          AppValidators.email(value, fieldName: 'Alamat Email'),
+                    ),
+                    const SizedBox(height: 20),
+
                     // Input Kata Sandi
                     AppTextField(
                       label: 'Kata Sandi',
@@ -68,9 +80,6 @@ class LoginView extends GetView<AuthController> {
                       ),
                     ),
                     const SizedBox(height: 24),
-
-                    // Box Informasi Akun Demo (#BEDEFF dengan teks gelap #0B3559)
-                    _buildDemoAccountCard(),
                   ],
                 ),
               ),
@@ -121,55 +130,6 @@ class LoginView extends GetView<AuthController> {
           style: AppTheme.bodySecondary.copyWith(fontSize: 16),
         ),
       ],
-    );
-  }
-
-  /// Kartu informasi akun demo dengan latar #BEDEFF dan tombol isi otomatis.
-  Widget _buildDemoAccountCard() {
-    return AppCard(
-      backgroundColor: AppColors.infoSurface,
-      borderColor: AppColors.onInfoSurface.withValues(alpha: 0.25),
-      showShadow: false,
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Icon(
-                Icons.info_outline_rounded,
-                size: 22,
-                color: AppColors.onInfoSurface,
-              ),
-              const SizedBox(width: 8),
-              Text(
-                'Akun Demo Uji Coba',
-                style: AppTheme.inputLabel.copyWith(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.onInfoSurface,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Email: ${MockApiService.demoEmail}\n'
-            'Kata Sandi: ${MockApiService.demoPassword}',
-            style: AppTheme.bodyText.copyWith(
-              color: AppColors.onInfoSurface,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          const SizedBox(height: 12),
-          AppButton(
-            label: 'Isi Akun Demo',
-            icon: Icons.auto_fix_high_rounded,
-            variant: AppButtonVariant.secondary,
-            onPressed: controller.fillDemoAccount,
-          ),
-        ],
-      ),
     );
   }
 }

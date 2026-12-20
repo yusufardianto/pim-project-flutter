@@ -428,6 +428,7 @@ class _ActiveVisitSection extends StatelessWidget {
       context,
       masterItems: controller.masterItems,
     );
+    print("asd asd $result");
     if (result != null) {
       await controller.addOrUpdateItem(result.item, result.qty);
     }

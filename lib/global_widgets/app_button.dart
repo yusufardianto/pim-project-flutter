@@ -83,13 +83,17 @@ class AppButton extends StatelessWidget {
                   valueColor: AlwaysStoppedAnimation<Color>(colors.foreground),
                 ),
               ),
-              const SizedBox(width: 12),
-              Text(
-                loadingLabel ?? 'Memproses...',
-                style: GoogleFonts.openSans(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: colors.foreground,
+              const SizedBox(width: 10),
+              Flexible(
+                child: Text(
+                  loadingLabel ?? 'Memproses...',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.openSans(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: colors.foreground,
+                  ),
                 ),
               ),
             ],

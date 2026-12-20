@@ -8,6 +8,7 @@ class VisitModel {
     required this.userId,
     required this.customerId,
     required this.customerName,
+    this.customerAddress = '',
     required this.customerCity,
     required this.checkInAt,
     required this.checkInLat,
@@ -30,6 +31,9 @@ class VisitModel {
 
   /// Nama pelanggan (disimpan agar langsung tampil tanpa join tambahan di UI).
   final String customerName;
+
+  /// Alamat lengkap pelanggan (diambil dari relasi tabel `customers.address`).
+  final String customerAddress;
 
   /// Kota pelanggan.
   final String customerCity;
@@ -79,6 +83,10 @@ class VisitModel {
       customerId: (json['customer_id'] ?? json['customerId'] ?? '').toString(),
       customerName:
           (json['customer_name'] ?? json['customerName'] ?? '').toString(),
+      customerAddress: (json['customer_address'] ??
+              json['customerAddress'] ??
+              '')
+          .toString(),
       customerCity:
           (json['customer_city'] ?? json['customerCity'] ?? '').toString(),
       checkInAt: rawCheckInAt is DateTime
@@ -117,6 +125,7 @@ class VisitModel {
       'user_id': userId,
       'customer_id': customerId,
       'customer_name': customerName,
+      'customer_address': customerAddress,
       'customer_city': customerCity,
       'check_in_at': checkInAt.toIso8601String(),
       'check_in_lat': checkInLat,
@@ -135,6 +144,7 @@ class VisitModel {
     String? userId,
     String? customerId,
     String? customerName,
+    String? customerAddress,
     String? customerCity,
     DateTime? checkInAt,
     double? checkInLat,
@@ -150,6 +160,7 @@ class VisitModel {
       userId: userId ?? this.userId,
       customerId: customerId ?? this.customerId,
       customerName: customerName ?? this.customerName,
+      customerAddress: customerAddress ?? this.customerAddress,
       customerCity: customerCity ?? this.customerCity,
       checkInAt: checkInAt ?? this.checkInAt,
       checkInLat: checkInLat ?? this.checkInLat,

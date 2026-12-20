@@ -252,6 +252,38 @@ class ReportView extends GetView<ReportController> {
             icon: Icons.map_rounded,
             onPressed: controller.openRouteMap,
           ),
+          const SizedBox(height: 10),
+          // Tombol Unduh PDF & Bagikan ke WA / Sosmed
+          Obx(
+            () {
+              final busy = controller.isExportingPdf;
+              return Row(
+                children: [
+                  Expanded(
+                    child: AppButton(
+                      label: 'Unduh PDF',
+                      icon: Icons.picture_as_pdf_rounded,
+                      variant: AppButtonVariant.secondary,
+                      isLoading: controller.isDownloadingPdf.value,
+                      loadingLabel: 'Membuat...',
+                      onPressed: busy ? null : controller.downloadPdfReport,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: AppButton(
+                      label: 'Bagikan PDF',
+                      icon: Icons.share_rounded,
+                      variant: AppButtonVariant.secondary,
+                      isLoading: controller.isSharingPdf.value,
+                      loadingLabel: 'Menyiapkan...',
+                      onPressed: busy ? null : controller.sharePdfReport,
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
         ],
       ),
     );
@@ -356,7 +388,15 @@ class ReportView extends GetView<ReportController> {
               const Divider(height: 1),
               const SizedBox(height: 12),
 
-              // Waktu Check-In & Check-Out
+              // Waktu Check-In, Check-Out, Alamat & Koordinat
+              if (visit.customerAddress.trim().isNotEmpty) ...[
+                _InfoRow(
+                  icon: Icons.place_outlined,
+                  label: 'Alamat',
+                  value: '${visit.customerAddress}, ${visit.customerCity}',
+                ),
+                const SizedBox(height: 8),
+              ],
               _InfoRow(
                 icon: Icons.login_rounded,
                 label: 'Check-In',

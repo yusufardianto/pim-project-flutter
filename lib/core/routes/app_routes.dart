@@ -3,6 +3,9 @@
 /// Selalu gunakan konstanta dari [AppRoutes] saat berpindah halaman dengan GetX
 /// (contoh: `Get.toNamed(AppRoutes.visit)`) agar terhindar dari salah ketik.
 abstract final class AppRoutes {
+  /// Halaman Splash Screen pembuka dengan efek shimmer & cek sesi auth.
+  static const String splash = '/splash';
+
   /// Halaman masuk (Login sales).
   static const String login = '/login';
 

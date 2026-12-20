@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" font-family="Segoe UI, Roboto, Open Sans, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#930031"/>
+    </marker>
+  </defs>
+
+  <!-- Background putih bersih -->
+  <rect width="1120" height="620" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1120" height="86" rx="20" fill="#930031"/>
+  <rect x="0" y="60" width="1120" height="26" fill="#930031"/>
+  <text x="560" y="42" text-anchor="middle" fill="#FFFFFF" font-size="26" font-weight="700">ALUR PEMAKAIAN APLIKASI SALES TRACKER</text>
+  <text x="560" y="68" text-anchor="middle" fill="#FFF2A7" font-size="14" font-weight="600">Flutter + GetX  •  Supabase Backend  •  Google Maps GPS  •  Laporan PDF &amp; Peta Rute</text>
+
+  <!-- ==================== BARIS 1 (Langkah 1 -> 2 -> 3) ==================== -->
+
+  <!-- Card 1: Login -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="122" width="310" height="200" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <circle cx="80" cy="162" r="22" fill="#930031"/>
+    <text x="80" y="169" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="700">1</text>
+    <text x="116" y="158" fill="#1A1A1A" font-size="18" font-weight="700">Splash &amp; Login Sales</text>
+    <rect x="116" y="166" width="108" height="22" rx="6" fill="#BEDEFF"/>
+    <text x="170" y="181" text-anchor="middle" fill="#0B3559" font-size="11.5" font-weight="700">Sesi Persisten</text>
+    <text x="60" y="218" fill="#4A5568" font-size="14">• Masuk dengan Email &amp; Kata Sandi</text>
+    <text x="60" y="242" fill="#4A5568" font-size="14">  yang terdaftar di Supabase Auth.</text>
+    <text x="60" y="272" fill="#4A5568" font-size="14">• Jika sesi masih aktif, otomatis</text>
+    <text x="60" y="296" fill="#4A5568" font-size="14">  masuk ke Beranda tanpa login ulang.</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="356" y1="222" x2="398" y2="222" stroke="#930031" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Card 2: Customer -->
+  <g filter="url(#shadow)">
+    <rect x="405" y="122" width="310" height="200" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <circle cx="445" cy="162" r="22" fill="#930031"/>
+    <text x="445" y="169" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="700">2</text>
+    <text x="481" y="158" fill="#1A1A1A" font-size="18" font-weight="700">Data Customer</text>
+    <rect x="481" y="166" width="124" height="22" rx="6" fill="#BEDEFF"/>
+    <text x="543" y="181" text-anchor="middle" fill="#0B3559" font-size="11.5" font-weight="700">Foto Kamera/Galeri</text>
+    <text x="425" y="218" fill="#4A5568" font-size="14">• Cari toko berdasarkan Nama/Kota.</text>
+    <text x="425" y="242" fill="#4A5568" font-size="14">• Tambah Customer: Nama, Alamat,</text>
+    <text x="425" y="266" fill="#4A5568" font-size="14">  Kota, PIC &amp; Foto (Supabase Storage).</text>
+    <text x="425" y="296" fill="#930031" font-size="14" font-weight="700">• Tekan "Kunjungi / Check-In".</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="721" y1="222" x2="763" y2="222" stroke="#930031" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Card 3: Check-In GPS -->
+  <g filter="url(#shadow)">
+    <rect x="770" y="122" width="310" height="200" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <circle cx="810" cy="162" r="22" fill="#930031"/>
+    <text x="810" y="169" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="700">3</text>
+    <text x="846" y="158" fill="#1A1A1A" font-size="18" font-weight="700">Check-In Google Maps</text>
+    <rect x="846" y="166" width="128" height="22" rx="6" fill="#FFA500"/>
+    <text x="910" y="181" text-anchor="middle" fill="#1A1A1A" font-size="11.5" font-weight="700">Koordinat Otomatis</text>
+    <text x="790" y="218" fill="#4A5568" font-size="14">• Pilih toko &amp; cek posisi pin GPS</text>
+    <text x="790" y="242" fill="#4A5568" font-size="14">  langsung di Google Maps.</text>
+    <text x="790" y="272" fill="#4A5568" font-size="14">• Tekan "CHECK-IN SEKARANG"</text>
+    <text x="790" y="296" fill="#4A5568" font-size="14">  (simpan tanggal, jam &amp; Lat/Lng).</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 (turun ke bawah lalu belok kiri) -->
+  <path d="M 925 322 L 925 352 L 195 352 L 195 376" fill="none" stroke="#930031" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- ==================== BARIS 2 (Langkah 4 -> 5 -> 6) ==================== -->
+
+  <!-- Card 4: Input Produk -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="384" width="310" height="200" rx="16" fill="#FFF2A7" fill-opacity="0.45" stroke="#E2E8F0" stroke-width="1.5"/>
+    <circle cx="80" cy="424" r="22" fill="#930031"/>
+    <text x="80" y="431" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="700">4</text>
+    <text x="116" y="420" fill="#1A1A1A" font-size="18" font-weight="700">Input Kunjungan Aktif</text>
+    <rect x="116" y="428" width="124" height="22" rx="6" fill="#FFF2A7" stroke="#4A3500" stroke-opacity="0.3"/>
+    <text x="178" y="443" text-anchor="middle" fill="#4A3500" font-size="11.5" font-weight="700">Kunjungan Aktif</text>
+    <text x="60" y="480" fill="#1A1A1A" font-size="14">• Catat Produk Saingan (Free Text).</text>
+    <text x="60" y="504" fill="#1A1A1A" font-size="14">• Tambah Produk PIM &amp; HELMIGS</text>
+    <text x="60" y="528" fill="#1A1A1A" font-size="14">  dari master item beserta Qty (-/+).</text>
+    <text x="60" y="556" fill="#4A3500" font-size="13.5" font-weight="600">• Bisa ubah Qty &amp; hapus item kapan saja.</text>
+  </g>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="356" y1="484" x2="398" y2="484" stroke="#930031" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Card 5: Check-Out -->
+  <g filter="url(#shadow)">
+    <rect x="405" y="384" width="310" height="200" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <circle cx="445" cy="424" r="22" fill="#930031"/>
+    <text x="445" y="431" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="700">5</text>
+    <text x="481" y="420" fill="#1A1A1A" font-size="18" font-weight="700">Check-Out GPS</text>
+    <rect x="481" y="428" width="132" height="22" rx="6" fill="#DCFCE7"/>
+    <text x="547" y="443" text-anchor="middle" fill="#14532D" font-size="11.5" font-weight="700">Konfirmasi Koordinat</text>
+    <text x="425" y="480" fill="#4A5568" font-size="14">• Tekan "CHECK-OUT SEKARANG"</text>
+    <text x="425" y="504" fill="#4A5568" font-size="14">  saat kunjungan selesai.</text>
+    <text x="425" y="532" fill="#4A5568" font-size="14">• GPS diperbarui otomatis, tampil</text>
+    <text x="425" y="556" fill="#4A5568" font-size="14">  dialog jam &amp; koordinat lalu simpan.</text>
+  </g>
+
+  <!-- Arrow 5 -> 6 -->
+  <line x1="721" y1="484" x2="763" y2="484" stroke="#930031" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Card 6: Dashboard & Laporan -->
+  <g filter="url(#shadow)">
+    <rect x="770" y="384" width="310" height="200" rx="16" fill="#BEDEFF" fill-opacity="0.35" stroke="#E2E8F0" stroke-width="1.5"/>
+    <circle cx="810" cy="424" r="22" fill="#930031"/>
+    <text x="810" y="431" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="700">6</text>
+    <text x="846" y="420" fill="#1A1A1A" font-size="18" font-weight="700">Dashboard &amp; Laporan</text>
+    <rect x="846" y="428" width="128" height="22" rx="6" fill="#FFA500"/>
+    <text x="910" y="443" text-anchor="middle" fill="#1A1A1A" font-size="11.5" font-weight="700">Top 5 • Peta • PDF</text>
+    <text x="790" y="480" fill="#0B3559" font-size="14">• Dashboard grafik Top 5 Produk.</text>
+    <text x="790" y="504" fill="#0B3559" font-size="14">• Laporan urutan A → B → C + jarak</text>
+    <text x="790" y="528" fill="#0B3559" font-size="14">  Haversine &amp; Peta Rute Polyline.</text>
+    <text x="790" y="556" fill="#930031" font-size="14" font-weight="700">• Unduh PDF &amp; Bagikan ke WA/Sosmed.</text>
+  </g>
+</svg>

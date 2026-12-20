@@ -23,9 +23,9 @@ class SupabaseApiService implements ApiService {
   final SupabaseClient _client;
 
   /// Query select standar untuk mengambil `visits` beserta relasi `customers`
-  /// dan `visit_items` + `master_items`.
+  /// (`name`, `address`, `city`) dan `visit_items` + `master_items`.
   static const String _visitSelectQuery =
-      '*, customers(name, city), visit_items(*, master_items(name, unit, brand))';
+      '*, customers(name, address, city), visit_items(*, master_items(name, unit, brand))';
 
   // ---------------------------------------------------------------------------
   // 1. Autentikasi (Supabase Auth)
@@ -270,7 +270,6 @@ class SupabaseApiService implements ApiService {
           'visit_id': visitId,
           'item_code': item.code,
           'qty': qty,
-          'updated_at': DateTime.now().toUtc().toIso8601String(),
         },
         onConflict: 'visit_id,item_code',
       );
@@ -470,6 +469,9 @@ class SupabaseApiService implements ApiService {
       customerId: (row['customer_id'] ?? '').toString(),
       customerName: (customerData?['name'] ?? row['customer_name'] ?? '-')
           .toString(),
+      customerAddress:
+          (customerData?['address'] ?? row['customer_address'] ?? '')
+              .toString(),
       customerCity:
           (customerData?['city'] ?? row['customer_city'] ?? '').toString(),
       checkInAt: parsedCheckIn,

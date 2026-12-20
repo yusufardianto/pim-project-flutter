@@ -8,16 +8,15 @@ import 'core/config/initial_binding.dart';
 import 'core/config/supabase_config.dart';
 import 'core/routes/app_pages.dart';
 import 'core/routes/app_routes.dart';
-import 'core/services/supabase_api_service.dart';
 import 'core/theme/app_theme.dart';
 
 /// Titik masuk utama aplikasi **Sales Tracker**.
 ///
 /// Urutan inisialisasi:
 /// 1. Inisialisasi binding Flutter & format tanggal Bahasa Indonesia (`id_ID`).
-/// 2. Inisialisasi backend **Supabase** menggunakan URL & Anon Key.
-/// 3. Auth gate: cek apakah session login persisten masih aktif; jika ya,
-///    langsung masuk ke [AppRoutes.home], jika belum ke [AppRoutes.login].
+/// 2. Inisialisasi backend **Supabase** menggunakan URL & Publishable/Anon Key.
+/// 3. Menjalankan [SalesTrackerApp] yang membuka [AppRoutes.splash] (Splash
+///    Screen shimmer + cek sesi persisten otomatis ke Home atau Login).
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -30,21 +29,17 @@ Future<void> main() async {
     publishableKey: SupabaseConfig.supabaseAnonKey,
   );
 
-  // 3. Auth Gate: cek sesi persisten pengguna
-  final currentUser = await SupabaseApiService().getCurrentUser();
-  final initialRoute = currentUser != null ? AppRoutes.home : AppRoutes.login;
-
-  runApp(SalesTrackerApp(initialRoute: initialRoute));
+  runApp(const SalesTrackerApp());
 }
 
 /// Root widget aplikasi menggunakan `GetMaterialApp` dari GetX.
 class SalesTrackerApp extends StatelessWidget {
   const SalesTrackerApp({
     super.key,
-    this.initialRoute = AppRoutes.login,
+    this.initialRoute = AppRoutes.splash,
   });
 
-  /// Rute awal berdasarkan hasil cek sesi Supabase di `main()`.
+  /// Rute awal aplikasi (default: [AppRoutes.splash]).
   final String initialRoute;
 
   @override

@@ -350,6 +350,7 @@ class VisitController extends GetxController {
       return true;
     } catch (error) {
       final message = error.toString().replaceFirst('Exception: ', '');
+      print("asd asd $message");
       AppFeedback.showError(
         title: 'Gagal Menyimpan Produk',
         message: message,

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import '../../../core/routes/app_routes.dart';
 import '../../../core/services/api_service.dart';
+import '../../../core/services/pdf_report_service.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../core/utils/distance_utils.dart';
 import '../../../global_widgets/app_feedback.dart';
@@ -25,10 +27,14 @@ enum ReportDatePreset {
 /// - Menghitung jarak antar titik Check-In berurutan (A -> B -> C ...) dengan
 ///   rumus Haversine ([DistanceUtils]) serta total jarak tempuh.
 class ReportController extends GetxController {
-  ReportController({ApiService? apiService})
-      : _apiService = apiService ?? Get.find<ApiService>();
+  ReportController({
+    ApiService? apiService,
+    PdfReportService? pdfReportService,
+  })  : _apiService = apiService ?? Get.find<ApiService>(),
+        _pdfReportService = pdfReportService ?? PdfReportService();
 
   final ApiService _apiService;
+  final PdfReportService _pdfReportService;
 
   late final Rx<DateTime> startDate;
   late final Rx<DateTime> endDate;
@@ -44,6 +50,13 @@ class ReportController extends GetxController {
 
   /// Status loading saat memuat laporan.
   final RxBool isLoading = false.obs;
+
+  /// Status loading terpisah untuk tombol Unduh PDF dan Bagikan PDF.
+  final RxBool isDownloadingPdf = false.obs;
+  final RxBool isSharingPdf = false.obs;
+
+  /// Bernilai `true` jika salah satu proses export PDF sedang berjalan.
+  bool get isExportingPdf => isDownloadingPdf.value || isSharingPdf.value;
 
   /// Jumlah total kunjungan pada periode terpilih.
   int get totalVisits => reportItems.length;
@@ -192,5 +205,77 @@ class ReportController extends GetxController {
       return;
     }
     Get.toNamed(AppRoutes.reportMap);
+  }
+
+  /// Membuat dokumen PDF tabel laporan lalu membuka pratinjau Unduh / Cetak.
+  Future<void> downloadPdfReport() async {
+    await _exportPdf(shareDirectly: false);
+  }
+
+  /// Membuat dokumen PDF tabel laporan lalu membuka Share Sheet (WA / Sosmed).
+  Future<void> sharePdfReport() async {
+    await _exportPdf(shareDirectly: true);
+  }
+
+  Future<void> _exportPdf({required bool shareDirectly}) async {
+    if (reportItems.isEmpty) {
+      AppFeedback.showInfo(
+        title: 'Belum Ada Data Laporan',
+        message: 'Tidak ada kunjungan pada periode ini untuk dibuatkan PDF.',
+      );
+      return;
+    }
+
+    if (shareDirectly) {
+      isSharingPdf.value = true;
+    } else {
+      isDownloadingPdf.value = true;
+    }
+
+    try {
+      final user = await _apiService.getCurrentUser();
+      final salesName = user?.name ?? 'Sales';
+      final fileName = _pdfReportService.buildFileName();
+
+      final pdfBytes = await _pdfReportService.generateVisitsReportPdf(
+        items: reportItems.toList(),
+        periodLabel: periodLabel,
+        totalDistanceLabel: formattedTotalDistance,
+        salesName: salesName,
+      );
+
+      if (shareDirectly) {
+        await _pdfReportService.sharePdf(
+          pdfBytes: pdfBytes,
+          fileName: fileName,
+          shareText:
+              'Laporan Kunjungan Sales ($salesName) — Periode: $periodLabel',
+        );
+      } else {
+        final savedFile = await _pdfReportService.savePdfToDevice(
+          pdfBytes: pdfBytes,
+          fileName: fileName,
+        );
+        AppFeedback.showSuccess(
+          title: 'PDF Berhasil Diunduh',
+          message: 'File tersimpan di:\n${savedFile.path}',
+        );
+      }
+    } on MissingPluginException {
+      AppFeedback.showError(
+        title: 'Perlu Build Ulang Aplikasi',
+        message: 'Plugin PDF belum termuat. Mohon hentikan aplikasi lalu '
+            'jalankan ulang "flutter run" (bukan Hot Reload).',
+      );
+    } catch (error) {
+      final message = error.toString().replaceFirst('Exception: ', '');
+      AppFeedback.showError(
+        title: 'Gagal Membuat PDF',
+        message: message,
+      );
+    } finally {
+      isDownloadingPdf.value = false;
+      isSharingPdf.value = false;
+    }
   }
 }

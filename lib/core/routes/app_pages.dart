@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 
 import '../../modules/auth/controller/auth_controller.dart';
 import '../../modules/auth/view/login_view.dart';
+import '../../modules/auth/view/splash_view.dart';
 import '../../modules/customer/controller/customer_controller.dart';
 import '../../modules/customer/view/customer_form_view.dart';
 import '../../modules/customer/view/customer_list_view.dart';
@@ -20,10 +21,14 @@ import 'app_routes.dart';
 /// injeksi controller (`BindingsBuilder`) menggunakan GetX.
 abstract final class AppPages {
   /// Rute awal yang dibuka pertama kali saat aplikasi dijalankan.
-  static const String initial = AppRoutes.login;
+  static const String initial = AppRoutes.splash;
 
   /// Daftar seluruh halaman terdaftar pada `GetMaterialApp`.
   static final List<GetPage<dynamic>> pages = [
+    GetPage(
+      name: AppRoutes.splash,
+      page: () => const SplashView(),
+    ),
     GetPage(
       name: AppRoutes.login,
       page: () => const LoginView(),

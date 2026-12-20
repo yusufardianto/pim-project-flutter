@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:sales_tracker/core/services/mock_api_service.dart';
+import 'package:sales_tracker/core/services/pdf_report_service.dart';
 import 'package:sales_tracker/modules/dashboard/controller/dashboard_controller.dart';
 import 'package:sales_tracker/modules/report/controller/report_controller.dart';
 import 'package:sales_tracker/modules/report/model/visit_report_item_model.dart';
@@ -65,6 +66,25 @@ void main() {
       expect(VisitReportItemModel.indexToSequenceLabel(2), 'C');
       expect(VisitReportItemModel.indexToSequenceLabel(25), 'Z');
       expect(VisitReportItemModel.indexToSequenceLabel(26), 'AA');
+    });
+
+    test('PdfReportService menghasilkan dokumen PDF tabel yang valid', () async {
+      final api = MockApiService(simulatedDelay: Duration.zero);
+      final controller = ReportController(apiService: api);
+      controller.onInit();
+      await controller.applyPreset(ReportDatePreset.last30Days);
+
+      final pdfService = PdfReportService();
+      final bytes = await pdfService.generateVisitsReportPdf(
+        items: controller.reportItems.toList(),
+        periodLabel: controller.periodLabel,
+        totalDistanceLabel: controller.formattedTotalDistance,
+        salesName: 'Budi Santoso',
+      );
+
+      expect(bytes.length, greaterThan(500));
+      // Validasi header standar file PDF (%PDF-)
+      expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
     });
   });
 }
